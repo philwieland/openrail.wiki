@@ -1,0 +1,57 @@
+===Set Up Directories and Build===
+
+* <tt>sudo mkdir -p /var/log/garner</tt>
+* sudo mkdir -p /var/backup</tt>
+* cd into the directory where you've put all the source from GIT.
+* Create a file <tt>private.h</tt> containing the following private information:
+ #define DB_SERVER   "aaaaa"
+ #define DB_USER     "bbbbb"
+ #define DB_PASSWORD "ccccc"
+ #define NATIONAL_RAIL_USERNAME "ddddd"
+ #define NATIONAL_RAIL_PASSWORD "eeeee"
+* Edit an appropriate email address and mail server into sendreport.
+* Edit an appropriate username and password into dump-rail.
+* <tt>make</tt>
+
+
+===Set Up Empty Database===
+
+* <tt>sudo mysql -p</tt>
+ CREATE DATABASE rail;
+ GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
+(Note that the tables within the database will be created by the programs as required.)
+
+===Create Timetable Database Updated Daily===
+
+* Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
+* <tt>./release corpusdb && ./release sendreport && ./release cifdb && ./release dump-rail</tt>
+* <tt>sudo corpusdb</tt>
+* <tt>sudo cifdb -r</tt>
+* <tt>sudo cifdb -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+* Add root cron jobs as follows 
+ 08 07 *  *  *        /usr/sbin/cifdb
+ 50 00 21 *  *        /usr/sbin/corpusdb
+ 22 00 *    *    *    /usr/sbin/dump-rail >/tmp/dump-rail.log 2>&1
+
+You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
+
+===Add streamed VSTP and Train Movement Data===
+
+* <tt>sudo cp _etc_init.d_vstpdb  /etc/init.d/vstpdb</tt>
+* <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
+* <tt>sudo update-rc.d trustdb defaults</tt>
+* <tt>sudo update-rc.d vstpdb defaults</tt>
+* <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
+* <tt>./release vstpdb</tt>
+* <tt>./release trustdb</tt>
+
+
+===Set up apache===
+
+See Apache-setup.txt for an example.  
+
+* <tt>cd /etc/apache2/mods-enabled && sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
+* <tt>sudo htpasswd /etc/apache2/.htallpasswords <username></tt> (Add -c switch if this is the first time.)
+* <tt>restart apache </tt>
+* <tt>./release liverail</tt>
+
