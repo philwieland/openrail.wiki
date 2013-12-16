@@ -4,3 +4,4 @@ The ugly bodge that is <tt>sendreport</tt> means the system will be able to emai
 a functioning MTA.  This facility will probably be lost in a future build.
 
 The <tt>service-report</tt> program produces its output in html, for insertion into pages of my web site.  It is therefore unlikely to be of much use to anyone else without modification.
+
