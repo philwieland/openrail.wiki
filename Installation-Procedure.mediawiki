@@ -1,7 +1,7 @@
 ===Set Up Directories and Build===
 
 * <tt>sudo mkdir -p /var/log/garner</tt>
-* sudo mkdir -p /var/backup</tt>
+* <tt>sudo mkdir -p /var/backup</tt>
 * cd into the directory where you've put all the source from GIT.
 * Create a file <tt>private.h</tt> containing the following private information:
  #define DB_SERVER   "aaaaa"
