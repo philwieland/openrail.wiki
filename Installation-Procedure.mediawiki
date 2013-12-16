@@ -10,9 +10,8 @@
  #define NATIONAL_RAIL_USERNAME "ddddd"
  #define NATIONAL_RAIL_PASSWORD "eeeee"
 * Edit an appropriate email address and mail server into sendreport.
-* Edit an appropriate username and password into dump-rail.
+* Edit the database username and password defined above into dump-rail.
 * <tt>make</tt>
-
 
 ===Set Up Empty Database===
 
