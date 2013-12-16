@@ -6,3 +6,6 @@ A suite of programmes to collect and analyse open rail data.
 * liverail - Web display.
 * service-report - Provide a report on the quality of the passenger train service at a specified station.
 
+For more details see the [[Notes]] page.
+
+For installation advice see [[Installation Procedure]].
