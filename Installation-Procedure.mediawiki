@@ -20,6 +20,8 @@
  GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
 (Note that the tables within the database will be created by the programs as required.)
 
+If you wish to run the programs in debug mode, repeat the above commands for the database rail_test.
+
 ===Create Timetable Database Updated Daily===
 
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
