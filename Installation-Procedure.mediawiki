@@ -52,7 +52,7 @@ You now have a timetable database updated daily, with a daily dump stored in /va
 See Apache-setup.txt for an example.  
 
 * <tt>cd /etc/apache2/mods-enabled && sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
-* <tt>sudo htpasswd /etc/apache2/.htallpasswords <username></tt> (Add -c switch if this is the first time.)
+* <tt>sudo htpasswd /etc/apache2/.htallpasswords <username> </tt> (Add -c switch if this is the first time.)
 * <tt>restart apache</tt>
 * <tt>./release liverail</tt>
 
