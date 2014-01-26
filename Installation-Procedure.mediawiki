@@ -1,14 +1,16 @@
 ===Set Up Directories and Build===
 
+* Create a config file <tt>/etc/openrail.conf</tt> containing the following private information:
+ db_name: rail
+ db_user: bbbbb
+ db_password: ccccc
+ db_server: xxxxx
+ nr_user: nnnnn
+ nr_password: mmmmm
+ debug: false
 * <tt>sudo mkdir -p /var/log/garner</tt>
 * <tt>sudo mkdir -p /var/backup</tt>
 * cd into the directory where you've put all the source from GIT.
-* Create a file <tt>private.h</tt> containing the following private information:
- #define DB_SERVER   "aaaaa"
- #define DB_USER     "bbbbb"
- #define DB_PASSWORD "ccccc"
- #define NATIONAL_RAIL_USERNAME "ddddd"
- #define NATIONAL_RAIL_PASSWORD "eeeee"
 * Edit an appropriate email address and mail server into sendreport.
 * Edit the database username and password defined above into dump-rail.
 * <tt>make</tt>
@@ -20,19 +22,17 @@
  GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
 (Note that the tables within the database will be created by the programs as required.)
 
-If you wish to run the programs in debug mode, repeat the above commands for the database rail_test.
-
 ===Create Timetable Database Updated Daily===
 
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
 * <tt>./release corpusdb && ./release sendreport && ./release cifdb && ./release dump-rail</tt>
-* <tt>sudo corpusdb</tt>
-* <tt>sudo cifdb -r</tt>
-* <tt>sudo cifdb -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+* <tt>sudo corpusdb -c /etc/openrail.conf</tt>
+* <tt>sudo cifdb -c /etc/openrail.conf -r</tt>
+* <tt>sudo cifdb -c /etc/openrail.conf -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 * Add root cron jobs as follows 
- 08 07 *  *  *        /usr/sbin/cifdb
- 50 00 21 *  *        /usr/sbin/corpusdb
- 22 00 *    *    *    /usr/sbin/dump-rail >/tmp/dump-rail.log 2>&1
+ 08 07 *  *  *        /usr/sbin/cifdb -c /etc/openrail.conf
+ 50 00 21 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
+ 22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
 You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
 
