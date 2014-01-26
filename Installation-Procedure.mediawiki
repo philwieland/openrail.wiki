@@ -12,7 +12,6 @@
 * <tt>sudo mkdir -p /var/backup</tt>
 * cd into the directory where you've put all the source from GIT.
 * Edit an appropriate email address and mail server into sendreport.
-* Edit the database username and password defined above into dump-rail.
 * <tt>make</tt>
 
 ===Set Up Empty Database===
