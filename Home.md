@@ -9,3 +9,7 @@ A suite of programmes to collect and analyse open rail data.
 For more details see the [[Notes]] page.
 
 For installation advice see [[Installation Procedure]].
+
+### Upgrading To Build V310 ###
+If upgrading to a build V310 or later from a previous version, a database change is required, as follows:
+`ALTER TABLE cif_schedule_locations DROP id;`
