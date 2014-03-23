@@ -5,6 +5,7 @@
 * System performance is gradually slowing as the database tables get bigger and bigger.  Program archdb will move redundant timetable information and old TRUST data into "archive" tables.  THE VERSION CURRENTLY IN GIT IS UNTESTED!
 * The use of the schedule id field to link trust activations to schedules means that a reload of the timetable will break all historic train running records.  Instead, the CIF_schedule_UID should be used.
 * A message queuing system for STOMP messages would allow database changes or outages to be handled without loss of train running data.
+* Database transactions are performed without the proper capability for roll-back under error conditions.  This could result in inconsistent data.
 
 ### Performance and Scalability
 This topic is well outside my area of expertise, but I suspect the database arrangement I have chosen is too inefficient to be capable of supporting a public train running web site.  For example, I note from the open-sourced database details for the late lamented opentraintimes, that timetable data was processed into a second set of tables which, if I understand correctly, have a separate record for each day a schedule runs.  This probably makes queries a lot more efficient.
