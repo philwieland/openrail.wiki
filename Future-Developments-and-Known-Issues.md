@@ -7,6 +7,9 @@
 * A message queuing system for STOMP messages would allow database changes or outages to be handled without loss of train running data.
 * Database transactions are performed without the proper capability for roll-back under error conditions.  This could result in inconsistent data.
 
+### 2038 Bug
+If the software is built on a standard 32 bit linux system it will probably suffer from the 2038 bug.
+
 ### Performance and Scalability
 This topic is well outside my area of expertise, but I suspect the database arrangement I have chosen is too inefficient to be capable of supporting a public train running web site.  For example, I note from the open-sourced database details for the late lamented opentraintimes, that timetable data was processed into a second set of tables which, if I understand correctly, have a separate record for each day a schedule runs.  This probably makes queries a lot more efficient.
 
