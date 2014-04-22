@@ -4,5 +4,3 @@ The ugly bodge that is <tt>sendreport</tt> means the system is able to email rep
 
 The <tt>service-report</tt> program produces its output in html, specifically designed for insertion into pages of my web site at http://nw-sparks.co.uk.  It is therefore unlikely to be of much use to anyone else without modification.
 
-### 2038 Bug
-If the software is built on a standard 32 bit linux system it will probably suffer from the 2038 bug.
