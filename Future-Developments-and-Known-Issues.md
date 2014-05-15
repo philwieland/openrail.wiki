@@ -4,7 +4,6 @@
 * Provide the ability to subscribe to email reports about a specified station or train.
 * System performance is gradually slowing as the database tables get bigger and bigger.  Program archdb will move redundant timetable information and old TRUST data into "archive" tables.  THE VERSION CURRENTLY IN GIT IS UNTESTED!
 * The use of the schedule id field to link trust activations to schedules means that a reload of the timetable will break all historic train running records.  Instead, the CIF_schedule_UID should be used.
-* A message queuing system for STOMP messages would allow database changes or outages to be handled without loss of train running data.
 * Database transactions are performed without the proper capability for roll-back under error conditions.  This could result in inconsistent data.
 
 ### 2038 Bug
