@@ -14,5 +14,5 @@ If upgrading a running system to a release V512 or later from a previous release
 * <tt>./release trustdb</tt>
 * <tt>./release cifdb</tt>
 * <tt>./release corpusdb</tt>
-* .<tt>/release liverail</tt>
-* s<tt>udo update-rc.d stompy defaults</tt>
+* <tt>./release liverail</tt>
+* <tt>sudo update-rc.d stompy defaults</tt>
