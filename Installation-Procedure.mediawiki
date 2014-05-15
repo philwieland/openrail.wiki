@@ -1,5 +1,7 @@
 ===Set Up Directories and Build===
 
+The following applies to release V512.
+
 * Create a config file <tt>/etc/openrail.conf</tt> containing the following private information:
  db_name: rail
  db_user: bbbbb
@@ -33,18 +35,22 @@
  50 00 21 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
-You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
+This completes part one of the installation.  You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
 
 ===Add streamed VSTP and Train Movement Data===
 
 * <tt>sudo cp _etc_init.d_vstpdb  /etc/init.d/vstpdb</tt>
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
+* <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
+* <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
+* <tt>./release stompy</tt>
 * <tt>./release vstpdb</tt>
 * <tt>./release trustdb</tt>
 
+Stompy will now be collecting the data, and making it available for vstpdb and trustdb to insert into the database.
 
 ===Set up apache===
 
