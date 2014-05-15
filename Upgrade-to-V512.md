@@ -1,7 +1,7 @@
 If upgrading a running system to a release V512 or later from a previous release, use the following procedure to minimise data loss.  The introduction of stompy means that the subscription name we use on the STOMP feeds will change, so we cannot use the five minute window provided by the STOMP server.  There will be a brief moment when data may be lost.
 
 * Pull the new code and make as usual.
-* sudo cp _etc_init.d_stompy /etc/init.d/stompy
+* <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * The next three steps are time critical, I suggest you perform them at two in the morning:
 * sudo /etc/init.d/vstpdb stop
 * sudo /etc/init.d/trustdb stop
