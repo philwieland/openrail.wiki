@@ -1,6 +1,6 @@
-===Set Up Directories and Build===
+The following procedure applies to release V512.
 
-The following applies to release V512.
+===Set Up Directories and Build===
 
 * Create a config file <tt>/etc/openrail.conf</tt> containing the following private information:
  db_name: rail
