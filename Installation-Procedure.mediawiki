@@ -31,8 +31,8 @@ The following procedure applies to release V512.
 * <tt>sudo cifdb -c /etc/openrail.conf -r</tt>
 * <tt>sudo cifdb -c /etc/openrail.conf -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 * Add root cron jobs as follows 
- 08 07 *  *  *        /usr/sbin/cifdb -c /etc/openrail.conf
- 50 00 21 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
+ 08 06 *  *  *        /usr/sbin/cifdb -c /etc/openrail.conf
+ 50 00 12 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
 This completes part one of the installation.  You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
