@@ -5,7 +5,7 @@
 * System performance is gradually slowing as the database tables get bigger and bigger.  Program archdb will move redundant timetable information and old TRUST data into "archive" tables.  THE VERSION CURRENTLY IN GIT IS UNTESTED!
 * The use of the schedule id field to link trust activations to schedules means that a reload of the timetable will break all historic train running records.  Instead, the CIF_schedule_UID should be used.
 * Database transactions are performed without the proper capability for roll-back under error conditions.  This could result in inconsistent data.
-* The ugly bodge that is <tt>sendreport</tt> means the system is able to email reports from a server without a functioning MTA, a design decision which was reached because I am too lazy to set one up properly.  This "feature" will probably be lost in a future build when I add support for multiple email addresses and the facility to subscribe to movement reports for a specified service.
+* The ugly bodge that is <tt>sendreport</tt> means the system is able to email reports from a server without a functioning MTA, a design decision which was reached because I am too lazy to set one up properly.  This "feature" will be resolved in the next release, at which point the server will be required to provide a basic level of email service.  
 * The <tt>service-report</tt> program produces its output in html, specifically designed for insertion into pages of my web site at http://nw-sparks.co.uk.  It is therefore unlikely to be of much use to anyone else without modification.  Nonetheless, it provides an example of how to process the database data and derive statistics.
 
 ### 2038 Bug
