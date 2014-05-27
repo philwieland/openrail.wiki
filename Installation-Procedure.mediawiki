@@ -9,6 +9,7 @@ The following procedure applies to release V512.
  db_server: xxxxx
  nr_user: nnnnn
  nr_password: mmmmm
+ report_email: aaaaa@eeeee
  debug: false
 * <tt>sudo mkdir -p /var/log/garner</tt>
 * <tt>sudo mkdir -p /var/backup</tt>
