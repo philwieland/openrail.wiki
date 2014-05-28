@@ -1,0 +1,38 @@
+====Major Changes====
+This release consists mainly of bugfixes and tidying up.  The only significant change is the retirement of the sendreport program, replaced by use of a "proper" mail system.
+
+====Upgrade Procedure====
+# The server must have a functioning MTA, so that <tt>mail</tt> can send emails.  This was not required in previous releases.
+# Add the line <tt>report_email: email@address</tt> to the config file.  (Or, omit this to disable all email reports.)
+# pull all the files from GIT.
+# <tt>make</tt>
+# <tt>./release all</tt>
+# Finally, tidy up:  <tt>sudo rm /usr/sbin/sendreport</tt>
+
+====Full List Of Changes====
+SVN revision 579.
+
+* All
+** Report emails are sent using <tt>mail</tt>.  Program <tt>sendreport</tt> is no longer used.  (N.B. Server must have an MTA of some sort.)
+* config
+** Added field report_email for email address to which reports should be sent.
+* cifdb
+** Highlight any database errors in reports.
+* stompy
+** Improved wording of some log messages.
+** Select timeout in shutdown mode reduced from 1s to approx 1/4 s.
+** Bug:  During a prolonged controlled shutdown, it tried to reconnect to the stomp stream.
+** Delete command file if it exists on startup.
+** Handle an unexpected NULL frame in response to CONNECT.
+** Restructure of stomp_read().
+* vstpdb
+** Reduce recording of "normal" events in the log file.
+* trustdb
+** Bug:  When checking a deduced activation for already having been activated, uses time now, should be time of movement.
+** Bug:  When searching for activation to match a movement, uses time now, should be time of movement.
+** Note:  the two above bugs are only triggered for "Late" movement messages, which can come in up to a week after the actual event.
+* liverail
+** On turning on auto-refresh, set count to near the end of the range so that a refresh comes quickly.
+** Bug:  VSTP services loaded on day of operation may not be shown in displays.
+** Bug:  If train details screen is reached directly from Advanced Search (Because only one match was found.) the Show Real Time Data button doesn't work.
+** Log file is only created in debug mode.
