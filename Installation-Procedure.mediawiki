@@ -62,3 +62,4 @@ See Apache-setup.txt for an example.
 * restart apache
 * cd back to where you built the openrail software and <tt>./release liverail</tt>
 
+Now browse to /rail/liverail on your web server and you should see a web page.
