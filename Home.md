@@ -19,5 +19,3 @@ If upgrading to a release V310 or later from a previous version, a database chan
 
 Regrettably, I was too lazy to automate this change.
 
-### Upgrading To Release V512 ###
-If operating a live system, see the upgrade procedure [[Upgrade to V512]] to avoid data loss.
