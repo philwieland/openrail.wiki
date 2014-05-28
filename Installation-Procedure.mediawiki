@@ -56,8 +56,9 @@ Stompy will now be collecting the data, and making it available for vstpdb and t
 
 See Apache-setup.txt for an example.  
 
-* <tt>cd /etc/apache2/mods-enabled && sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
-* <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first time.)
-* <tt>restart apache</tt>
-* <tt>./release liverail</tt>
+* <tt>cd /etc/apache2/mods-enabled</tt>
+* <tt>sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
+* <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first password entry.)
+* restart apache
+* cd back to where you built the openrail software and <tt>./release liverail</tt>
 
