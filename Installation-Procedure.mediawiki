@@ -1,4 +1,4 @@
-The following procedure applies to release V512.
+The following procedure applies to release V525.
 
 ===Set Up Directories and Build===
 
