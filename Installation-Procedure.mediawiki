@@ -35,7 +35,7 @@ The following procedure applies to release V525.
  50 00 12 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
-This completes part one of the installation.  You now have a timetable database updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
+This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
 
 ===Add streamed VSTP and Train Movement Data===
 
