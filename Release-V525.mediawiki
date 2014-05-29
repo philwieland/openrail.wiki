@@ -7,7 +7,7 @@ This release consists mainly of bugfixes and tidying up.  The only significant c
 # pull all the files from GIT.
 # <tt>make</tt>
 # <tt>./release all</tt>
-# Finally, tidy up:  <tt>sudo rm /usr/sbin/sendreport</tt>
+# Finally, tidy up the now redundant sendreport program:  <tt>sudo rm /usr/sbin/sendreport</tt>
 
 ====Full List Of Changes====
 SVN revision 579.
