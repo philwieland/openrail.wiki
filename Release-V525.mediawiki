@@ -2,12 +2,13 @@
 This release consists mainly of bugfixes and tidying up.  The only significant change is the retirement of the sendreport program, replaced by use of a "proper" mail system.
 
 ====Upgrade Procedure====
-# The server must have a functioning MTA, so that <tt>mail</tt> can send emails.  This was not required in previous releases.  To test this try <tt>echo Hello | mail -s "Test Email" your@email.address</tt>
-# Add the line <tt>report_email: your@email.address</tt> to the config file.  (Or, omit this to disable all email reports.)
-# pull all the files from GIT.
-# <tt>make</tt>
-# <tt>./release all</tt>
-# Finally, tidy up the now redundant sendreport program:  <tt>sudo rm /usr/sbin/sendreport</tt>
+* The server must have a functioning MTA, so that <tt>mail</tt> can send emails.  This was not required in previous releases.  To test this try
+<tt>echo Hello | mail -s "Test Email" your@email.address</tt>
+* Add the line <tt>report_email: your@email.address</tt> to the config file.  (Or, omit this to disable all email reports.)
+* pull all the files from GIT.
+* <tt>make</tt>
+* <tt>./release all</tt>
+* Finally, tidy up the now redundant sendreport program:  <tt>sudo rm /usr/sbin/sendreport</tt>
 
 ====Full List Of Changes====
 SVN revision 579.
