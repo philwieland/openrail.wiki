@@ -11,8 +11,8 @@ The following procedure applies to release V525.
  nr_password: mmmmm
  report_email: aaaaa@eeeee
  debug: false
-* <tt>sudo mkdir -p /var/log/garner</tt>
-* <tt>sudo mkdir -p /var/backup</tt>
+* <tt>sudo mkdir -p /var/log/garner</tt> This is where all the log files will go.
+* <tt>sudo mkdir -p /var/backup</tt> This is where database backups will be stored.
 * cd into the directory where you've put all the source from GIT.
 * <tt>make</tt>
 
