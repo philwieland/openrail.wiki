@@ -2,7 +2,7 @@ The following procedure applies to release V525.
 
 ===Set Up Directories and Build===
 
-* Create a config file <tt>/etc/openrail.conf</tt> containing the following private information:
+* Create a config file <tt>/etc/openrail.conf</tt> containing the following information:
  db_name: rail
  db_user: bbbbb
  db_password: ccccc
