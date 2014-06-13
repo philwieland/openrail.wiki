@@ -39,6 +39,8 @@ This completes part one of the installation.  You now have a timetable database 
 
 ===Add streamed VSTP and Train Movement Data===
 
+Part one of the installation must be complete before this is started.
+
 * <tt>sudo cp _etc_init.d_vstpdb  /etc/init.d/vstpdb</tt>
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
