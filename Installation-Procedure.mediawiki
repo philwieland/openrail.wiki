@@ -1,4 +1,4 @@
-The following procedure applies to release V525.
+The following procedure applies to release V624.
 
 ===Set Up Directories and Build===
 
@@ -11,6 +11,8 @@ The following procedure applies to release V525.
  nr_password: mmmmm
  report_email: aaaaa@eeeee
  debug: false
+ stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC
+ stomp_topic_names: VSTP;TRUST
 * <tt>sudo mkdir -p /var/log/garner</tt> This is where all the log files will go.
 * <tt>sudo mkdir -p /var/backup</tt> This is where database backups will be stored.
 * cd into the directory where you've put all the source from GIT.
@@ -26,6 +28,8 @@ The following procedure applies to release V525.
 ===Create Timetable Database, Updated Daily===
 
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
+* Import the table of cancellation reasons.
+ mysql -p rail < cape.sql
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb -c /etc/openrail.conf</tt>
 * <tt>sudo cifdb -c /etc/openrail.conf -r</tt>
