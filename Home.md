@@ -13,5 +13,5 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release V525
-See [[Release V525]] for details.
+### New Release V624
+See [[Release V624]] for details.
