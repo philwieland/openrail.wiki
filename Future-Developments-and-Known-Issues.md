@@ -14,3 +14,6 @@ If the software is built on a standard 32 bit linux system it will probably suff
 This topic is well outside my area of expertise, but I suspect the database arrangement I have chosen is too inefficient to be capable of supporting a public train running web site.  For example, I note from the open-sourced database details for opentraintimes, that timetable data is processed into a second set of tables which, if I understand correctly, have a separate record for each day a schedule runs.  This probably makes queries a lot more efficient.
 
 To give an idea of the scale of the problem, I'm currently running the entire system on an admittedly low performance cheapo VPS.  To display a web page of one day's train departures with live running information for a small to medium station takes over a second, which is fine with the current user list of just me, but doesn't seem very scalable.
+
+### Backups
+If you're creating a serious live system, I imagine you'll be wanting to do something a bit more sophisticated that the noddy backups provided here.  Certainly you would need to arrange automated storing of database backups on a remote server somewhere.
