@@ -15,3 +15,6 @@ See also [[Future Developments and Known Issues]].
 
 ### New Release V624
 See [[Release V624]] for details.
+
+### Coming Soon...
+Receive and process train describer data and display a live signalbox diagram.
