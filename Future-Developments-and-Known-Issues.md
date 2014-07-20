@@ -7,6 +7,9 @@
 * Database transactions are performed without the proper capability for roll-back under error conditions.  This could result in inconsistent data.
 * The <tt>service-report</tt> program produces its output in html, specifically designed for insertion into pages of my web site at http://nw-sparks.co.uk.  It is therefore unlikely to be of much use to anyone else without modification.  Nonetheless, it provides an example of how to process the database data and derive statistics.
 
+### IE
+As a linux user who, when forced to use windows, prefers firefox, I have only just noticed that the web pages don't update properly/at all in IE9.
+
 ### 2038 Bug
 If the software is built on a standard 32 bit linux system it will probably suffer from the 2038 bug.
 
