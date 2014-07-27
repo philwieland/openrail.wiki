@@ -11,8 +11,8 @@ The following procedure applies to release V624.
  nr_password: mmmmm
  report_email: aaaaa@eeeee
  debug: false
- stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC
- stomp_topic_names: VSTP;TRUST
+ stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC;TD_ALL_SIG_AREA
+ stomp_topic_names: VSTP;TRUST;TD
 * <tt>sudo mkdir -p /var/log/garner</tt> This is where all the log files will go.
 * <tt>sudo mkdir -p /var/backup</tt> This is where database backups will be stored.
 * cd into the directory where you've put all the source from GIT.
@@ -47,15 +47,18 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_init.d_vstpdb  /etc/init.d/vstpdb</tt>
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
+* <tt>sudo cp _etc_init.d_tddb /etc/init.d/tddb</tt>
 * <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
+* <tt>sudo update-rc.d tddb defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
 * <tt>./release vstpdb</tt>
 * <tt>./release trustdb</tt>
+* <tt>./release tddb</tt>
 
-Stompy will now be collecting the data, and making it available for vstpdb and trustdb to insert into the database.
+Stompy will now be collecting the data, and making it available for vstpdb, trustdb and tddb to insert into the database.
 
 ===Set up apache===
 
@@ -65,6 +68,6 @@ See Apache-setup.txt for an example.
 * <tt>sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
 * <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first password entry.)
 * restart apache
-* cd back to where you built the openrail software and <tt>./release liverail</tt>
+* cd back to where you built the openrail software and <tt>./release liverail && ./release livesig</tt> 
 
-Now browse to /rail/liverail on your web server and you should see a web page.
+Now browse to /rail/liverail on your web server and you should see a web page.  Goto /rail/livesig for the signal box diagram.
