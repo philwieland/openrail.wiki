@@ -4,7 +4,9 @@ A suite of programmes to collect and analyse open rail data.
 * stompy - A STOMP intermediary which spools received data if vstpdb and/or trustdb are unable to process it.
 * vstpdb - Collect VSTP timetable updates and record in database.
 * trustdb - Collect train movement reports and record in database.
-* liverail - Web display.
+* tddb - Collect train describer information and record in database.
+* liverail - Web display of timetable and train running information.
+* livesig - Web display of signalbox diagram.
 * service-report - Provide a report on the quality of the passenger train service at a specified station.
 
 This whole set of software is very much a work in progress, and will be updated at the author's convenience.  It should be considered as example code to help you build an open rail data system, rather than as a fully-functioning product - Although it does pretty much work out of the box.
@@ -13,8 +15,6 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release V624
-See [[Release V624]] for details.
+### New Release V726
+See [[Release V726]] for details.
 
-### Coming Soon...
-Receive and process train describer data and display a live signalbox diagram.
