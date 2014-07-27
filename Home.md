@@ -1,7 +1,7 @@
 A suite of programmes to collect and analyse open rail data.
 
 * cifdb - Fetch the full timetable and daily timetable updates and record in database.
-* stompy - A STOMP intermediary which spools received data if vstpdb and/or trustdb are unable to process it.
+* stompy - A STOMP intermediary which spools received data if clients are unable to process it.
 * vstpdb - Collect VSTP timetable updates and record in database.
 * trustdb - Collect train movement reports and record in database.
 * tddb - Collect train describer information and record in database.
