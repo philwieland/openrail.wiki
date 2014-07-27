@@ -1,0 +1,35 @@
+====Major Changes====
+The main feature of this release is the addition of software to collect and display train describer data.  This is really at the 'proof of concept' level, and is currently hard-coded to deal with just one train describer.
+
+====Upgrade Procedure====
+* Download all the files from GIT.
+* <tt>make</tt>
+* Edit <tt>/etc/openrail.conf</tt> and change the following two lines:
+ stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC;TD_ALL_SIG_AREA
+ stomp_topic_names: VSTP;TRUST;TD
+* Set up the new train describer daemon
+ sudo cp _etc_init.d_tddb /etc/init.d/tddb
+ sudo update-rc.d tddb defaults
+* In mysql
+ drop table status
+* <tt>./release all</tt>
+* Edit your apache configuration to add the following additional rewrite rule, then restart apache.
+ RewriteRule     ^/rail/livesig(.*)$   /usr/lib/cgi-bin/livesig.cgi   [E=PARMS:$1]
+
+Browse to /rail/livesig to see a live signalbox diagram.
+
+====Full List Of Changes====
+SVN revision 588.
+* stompy V714
+** Report subscribed topics on startup.
+* trustdb V725
+** Bug:  If interrupted during startup delay, still attempts database access and other things.
+** Add train describer feed to status table.
+* vstpdb V717
+** Bug:  If interrupted during startup delay, still attempts database access and other things.
+* liverail V722
+** Add train describer feed to status page.
+* tddb V725
+** New program.  Collect TD data.
+* livesig V726
+** New program.  Display signalbox diagram.
