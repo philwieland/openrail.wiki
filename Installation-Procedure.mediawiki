@@ -55,12 +55,14 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
 * <tt>./release trustdb</tt>
-* <tt>./release vstpdb</tt>
+* <tt>./release vstpdb</tt>Note - When starting up a brand new system, you will see the trustdb log file full of errors "MINOR: Movement message received with 0 matching activations".  This is perfectly normal, and is because an activation came before the program started.  The software will do its best to create a deduced activation, and on a slow server the additional load caused by this may even cause trustdb to run slower than real time, causing a queue of messages to build up.  The errors will gradually thin out over a few hours, and the queue will be cleared.   
+
 * <tt>./release tddb</tt>
 
 Stompy will now be collecting the data, and making it available for vstpdb, trustdb and tddb to insert into the database.
 
-Note - When starting up a brand new system, you will see the trustdb log file full of errors "MINOR: Movement message received with 0 matching activations".  This is perfectly normal, and is because an activation came before the program started.  The software will do its best to create a deduced activation, and on a slow server the additional load caused by this may even cause trustdb to run slower than real time, causing a queue of messages to build up.  The errors will gradually thin out over a few hours, and the queue will be cleared.   
+
+Note - When starting up a brand new system, you will see the trustdb log file full of errors "MINOR: Movement message received with 0 matching activations".  This is perfectly normal, and is because the activation came before the program started.  The software will do its best to create a deduced activation, and on a slow server the additional processing required to do this may cause trustdb to run slower than real time, causing a queue of messages to build up.  The errors will gradually thin out over a few hours, and the queue will be cleared.  (On my severely under-powered test server, it takes a whole day to catch up.) 
 
 ===Set up apache===
 
