@@ -4,7 +4,7 @@ Addition of signals and routes to the live signalling display.
 ====Upgrade Procedure====
 * Download all the files from GIT.
 * <tt>make</tt>
-* <tt>./release stompy.c && ./release livesig && ./release liverail</tt>
+* <tt>./release stompy.c && ./release tddb && ./release livesig && ./release liverail</tt>
 
 ====Full List Of Changes====
 SVN revision 592.
