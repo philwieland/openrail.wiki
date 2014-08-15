@@ -5,7 +5,8 @@ Addition of signals and routes to the live signalling display.
 * Download all the files from GIT.
 * <tt>make</tt>
 * <tt>sudo mkdir /var/www/auxy</tt>
-* <tt>./release stompy.c && ./release tddb && ./release livesig && ./release liverail</tt>
+* edit <tt>/etc/apache2/sites-available/default</tt> and add the details for <tt>/var/www/auxy</tt>.  See Apache-setup.txt for an example.
+* <tt>./release stompy && ./release tddb && ./release livesig && ./release liverail</tt>
 
 ====Full List Of Changes====
 SVN revision 592.
