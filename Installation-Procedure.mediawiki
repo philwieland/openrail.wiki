@@ -28,7 +28,7 @@ The following procedure applies to release V624.
 ===Create Timetable Database, Updated Daily===
 
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
-* Import the table of cancellation reasons.  <tt>mysql -p rail < cape.sql</tt>
+* Import the table of cancellation reasons.  <tt>mysql -p rail \< cape.sql</tt>
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb -c /etc/openrail.conf</tt>
 * <tt>sudo cifdb -c /etc/openrail.conf -r</tt>
