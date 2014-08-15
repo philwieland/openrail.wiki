@@ -54,8 +54,8 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo update-rc.d tddb defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
-* <tt>./release vstpdb</tt>
 * <tt>./release trustdb</tt>
+* <tt>./release vstpdb</tt>
 * <tt>./release tddb</tt>
 
 Stompy will now be collecting the data, and making it available for vstpdb, trustdb and tddb to insert into the database.
