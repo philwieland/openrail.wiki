@@ -30,12 +30,12 @@ The following procedure applies to release V624.
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail &lt; cape.sql</tt>
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
-* <tt>sudo corpusdb -c /etc/openrail.conf</tt>
-* <tt>sudo cifdb -c /etc/openrail.conf -r</tt>
-* <tt>sudo cifdb -c /etc/openrail.conf -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+* <tt>sudo corpusdb</tt>
+* <tt>sudo cifdb -r</tt>
+* <tt>sudo cifdb -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 * Add root cron jobs as follows 
- 08 05 *  *  *        /usr/sbin/cifdb -c /etc/openrail.conf
- 50 00 12 *  *        /usr/sbin/corpusdb -c /etc/openrail.conf
+ 08 05 *  *  *        /usr/sbin/cifdb 
+ 50 00 12 *  *        /usr/sbin/corpusdb 
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
 This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
