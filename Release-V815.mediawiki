@@ -15,8 +15,8 @@ SVN revision 592.
 **  Option to restrict advanced search results to this week.
 **  Raise the 128 results limit on advanced searches to 1024.
 ** Move auxiliary files to <tt>/auxy/</tt>
-*  Prevent caching of update files.
-* Some cancelled trains incorrectly shown in summary and departures screens.
+**  Prevent caching of update files.
+** Some cancelled trains incorrectly shown in summary and departures screens.
 * livesig V810
 ** Move auxiliary files to <tt>/auxy/</tt>
 ** Process signals and route setting data.
