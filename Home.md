@@ -15,6 +15,6 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release V815
-See [[Release V815]] for details.
+### New Release VB11
+See [[Release VB11]] for details.
 
