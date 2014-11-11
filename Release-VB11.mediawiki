@@ -1,14 +1,14 @@
 ====Major Changes====
+With the exception of the total re-layout of the signalling diagram, all the changes are bugfixes and minor improvements.
 
 ====Upgrade Procedure====
-
 * Download all the files from GIT.
 * <tt>make</tt>
-* <tt>sudo mkdir /var/www/auxy</tt>
-* edit <tt>/etc/apache2/sites-available/default</tt> and add the details for <tt>/var/www/auxy</tt>.  See Apache-setup.txt for an example.
-* <tt>./release stompy && ./release tddb && ./release livesig && ./release liverail</tt>
+* <tt>./release archdb && ./release cifdb && ./release stompy && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail</tt>
+
 ====Full List Of Changes====
-SVN revision 575* cifdb VB06
+SVN revision 575
+* cifdb VB06
 ** Don't report HUYTON schedules when doing a fetch_all.
 ** Include file sequence number in log and report.
 * vstpdb VB04
