@@ -66,6 +66,7 @@ Note - When starting up a brand new system, you will see the trustdb log file fu
 
 See Apache-setup.txt for an example.  
 
+* <tt>sudo mkdir /var/www/auxy</tt>
 * <tt>cd /etc/apache2/mods-enabled</tt>
 * <tt>sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
 * <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first password entry.)
