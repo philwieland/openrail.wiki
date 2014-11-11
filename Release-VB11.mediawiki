@@ -1,0 +1,51 @@
+====Major Changes====
+
+====Upgrade Procedure====
+
+* Download all the files from GIT.
+* <tt>make</tt>
+* <tt>sudo mkdir /var/www/auxy</tt>
+* edit <tt>/etc/apache2/sites-available/default</tt> and add the details for <tt>/var/www/auxy</tt>.  See Apache-setup.txt for an example.
+* <tt>./release stompy && ./release tddb && ./release livesig && ./release liverail</tt>
+====Full List Of Changes====
+SVN revision 575* cifdb VB06
+** Don't report HUYTON schedules when doing a fetch_all.
+** Include file sequence number in log and report.
+* vstpdb VB04
+** Refactor interface to stompy.
+** No longer log all received frames in /tmp
+* trustdb VB04
+** Refactor interface to stompy.
+** No longer log all received frames in /tmp
+* tddb VB04
+** Improved handling of loss of data feed.
+** tddb-details file includes actual and timestamp times.
+** Minor alarm when a new berth is processed.
+** Bug:  Following a timeout and database clear, an SG/SH sequence should re-set all signals.
+** Cease to create message log.
+** Analysis log moved to log directory.
+** Support for multiple train describers.  (Currently only "M1" is configured.)
+** Processing of STOMP frame to be protected with MySQL commit.
+* archdb VA29
+** Use MySQL transaction control for better database integrity.
+** Improved archiving of Train Movement messages so that once an activation becomes eligible for archiving, all the messages for that train are archived at the same time.
+** Add regular check of disc space, abort if running out.  (I fear a delete from main table, add to arch table may use more space than it immediately releases.)
+* liverail VA30
+** Bug:  Details for the wrong day returned to mobile app for times before 04:00
+** Bug:  Missing scheduled time on some trains returned to mobile app.
+** In summary mode, show terminating trains as such.
+** Text format report includes live running data.
+** Sort in summary display and departures display needs to use carefully selected time, NOT the sort_time database field.
+** Add panel mode, same as departures display but without header and footer and with added system status information.
+* livesig VA20
+** Complete re-layout of diagram.
+** Use of m4 macros to make svg file simpler.
+** Added further signals and berths.
+** Improved handling of loss of data feed.
+** Small rotating tell-tale, moving each time an update is completed.
+** Support for multiple describers.
+** Bug:  Query results are cached by IE.
+** Bug:  In the (admittedly unlikely) event that the oldest entry in the cache hangs around for a very long time, it could be out of date from a previous train.  Add a 2 hour flush to cached().
+** Bug:  Failure to display half correctly in times in info panel.
+* /etc/init.d files
+** vstpdb, trustdb and tddb should show dependency on mysql.
