@@ -1,4 +1,4 @@
-The following procedure applies to release V815.
+The following procedure applies to release VB11.
 
 ===Set Up Directories and Build===
 
