@@ -15,6 +15,6 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release VB11
-See [[Release VB11]] for details.
+### New Release W117
+See [[Release W117]] for details.
 
