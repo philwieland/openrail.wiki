@@ -8,7 +8,6 @@ Most of the changes are minor improvements, bug-fixes and improved resilience.
 
 ====Full List Of Changes====
 SVN revision 635
-===Included in GIT Release W117===
 * misc.c 
 ** Bug:  Spurious timeouts in read_stompy.
 * cifdb W105
