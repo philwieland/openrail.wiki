@@ -1,4 +1,4 @@
-The following procedure applies to release VB11.
+The following procedure applies to release W117.
 
 ===Set Up Directories and Build===
 
@@ -13,6 +13,7 @@ The following procedure applies to release VB11.
  debug: false
  stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC;TD_ALL_SIG_AREA
  stomp_topic_names: VSTP;TRUST;TD
+ stomp_topic_log: true;false;false
 * <tt>sudo mkdir -p /var/log/garner</tt> This is where all the log files will go.
 * <tt>sudo mkdir -p /var/backup</tt> This is where database backups will be stored.
 * cd into the directory where you've put all the source from GIT.
@@ -31,8 +32,9 @@ The following procedure applies to release VB11.
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail &lt; cape.sql</tt>
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb</tt>
-* <tt>sudo cifdb -r</tt>
-* <tt>sudo cifdb -a</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+* Read the log <tt>/var/log/garner/corpusdb.log</tt> to make sure this was successful.
+* <tt>sudo cifdb -rp</tt>
+* <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 * Add root cron jobs as follows 
  08 05 *  *  *        /usr/sbin/cifdb 
  50 00 12 *  *        /usr/sbin/corpusdb 
@@ -64,7 +66,7 @@ Note - When starting up a brand new system, you will see the trustdb log file fu
 
 ===Set up apache===
 
-See Apache-setup.txt for an example.  
+See Apache-setup.txt for an example.  This info will go in <tt>/etc/apache2/sites-available/default</tt> for a basic web site, or you can set up a virtual host as required.  
 
 * <tt>sudo mkdir /var/www/auxy</tt>
 * <tt>cd /etc/apache2/mods-enabled</tt>
