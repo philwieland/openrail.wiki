@@ -76,3 +76,11 @@ See Apache-setup.txt for an example.  This info will go in <tt>/etc/apache2/site
 * cd back to where you built the openrail software and <tt>./release liverail && ./release livesig</tt> 
 
 Now browse to /rail/liverail on your web server and you should see a web page.  Goto /rail/livesig for the signal box diagram.
+
+===Archiving===
+You now have a working system, but the database will go on growing for ever.  Gradually as the indexes get bigger and bigger, performance will drop.  If you are planning to run this system for a long time you may need to consider using archdb.  This program, given a number of days, moves all data older than that threshold into separate archive tables in the database.  The user can then dump these to backup and or drop them from the database or just leave the archive tables where they are.
+You need to release archdb <tt>./release archdb</tt> to make it available, then 
+ sudo archdb -a <days>
+will do the archiving.  I've tried to make archdb treat the database "gently", so that it does not disrupt the streaming of live data.
+
+To give a guide to what you can expect, my live system contains just over a year of data and the database occupies about 43GB.  As the VPS only has 50G of disc space available, I am having to archive regularly.
