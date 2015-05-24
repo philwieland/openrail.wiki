@@ -36,6 +36,7 @@ The following procedure applies to release W117.
 * Read the log <tt>/var/log/garner/corpusdb.log</tt> to make sure this was successful.
 * <tt>sudo cifdb -rp</tt>
 * <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
 * Add root cron jobs as follows 
  08 05 *  *  *        /usr/sbin/cifdb 
  50 00 12 *  *        /usr/sbin/corpusdb 
