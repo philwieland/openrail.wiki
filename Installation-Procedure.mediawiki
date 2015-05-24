@@ -20,7 +20,8 @@ The following procedure applies to release W117.
 * <tt>make</tt>
 
 ===Set Up Empty Database===
-
+* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the innodb section.
+* Restart the mysql daemon.  <tt>sudo /etc/init.d/mysql restart</tt> 
 * <tt>sudo mysql -p</tt>
  CREATE DATABASE rail;
  GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
