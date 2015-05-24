@@ -20,7 +20,7 @@ The following procedure applies to release W117.
 * <tt>make</tt>
 
 ===Set Up Empty Database===
-* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.
+* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.  MySQL experts will know more about whether this is a good idea, but without it I ended up with a 40 gigabyte database, all in one file.  I prefer it to be split into a file per table.
 * Restart the mysql daemon.  <tt>sudo /etc/init.d/mysql restart</tt> 
 * <tt>sudo mysql -p</tt>
  CREATE DATABASE rail;
