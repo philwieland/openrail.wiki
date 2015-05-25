@@ -8,7 +8,7 @@ Most of the changes are minor improvements, bug-fixes and improved resilience.
 * If message logging in stompy is required, add the following line to the config file, with true to enable logging of each topic.  If no logging is required you can use <tt>false;false;false</tt> or just omit hte line altogether.
  stomp_topic_log: true;false;false
 ====Full List Of Changes====
-SVN revision 635
+
 * misc.c 
 ** Bug:  Spurious timeouts in read_stompy.
 * cifdb W105
