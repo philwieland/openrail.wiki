@@ -12,7 +12,7 @@ sudo pkill -SIGUSR1 ^stompy\$
 deduced_headcode        CHAR(4) NOT NULL DEFAULT '',
 deduced_headcode_status CHAR(1) NOT NULL DEFAULT '');
 </pre>
-* <tt>./release archdb && ./release cifdb && ./release corpusdb && ./release stompy && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail</tt>
+* <tt>./release archdb && ./release cifdb && ./release corpusdb && ./release stompy && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail</tt> && ./release railquery
 ====Full List Of Changes====
 SVN revision 635
 * archdb W429
