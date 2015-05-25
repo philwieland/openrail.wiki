@@ -6,7 +6,7 @@ The following procedure applies to release W524.
 
 ===Set Up Directories and Build===
 
-* Create a config file <tt>/etc/openrail.conf</tt> containing the following information:
+* Create a config file <tt>/etc/openrail.conf</tt> containing the following information.  Substitute the appropriate values for <tt>aaaaa</tt> etc.  <tt>xxxxx</tt> will probably be <tt>localhost</tt> unless you want to run the database on a different server.
  db_name: rail
  db_user: bbbbb
  db_password: ccccc
