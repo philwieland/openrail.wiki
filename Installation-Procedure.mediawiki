@@ -1,5 +1,9 @@
 The following procedure applies to release W524.
 
+===Prerequisites===
+* A linux box with MySQL and apache2 webserver installed.  Any debian or debian-derived distribution should be fine.
+* A login to Network Rail's open data, which can be obtained from https://datafeeds.networkrail.co.uk/ntrod/login
+
 ===Set Up Directories and Build===
 
 * Create a config file <tt>/etc/openrail.conf</tt> containing the following information:
