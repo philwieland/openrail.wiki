@@ -7,7 +7,7 @@ Most of the changes are minor improvements, bug-fixes and improved resilience.  
 <pre>sudo echo vtd > /tmp/stompy.cmd
 sudo pkill -SIGUSR1 ^stompy\$
 </pre>
-* Upgrade that database by entering the following into a mysql client:
+* Upgrade the database by entering the following into a mysql client:
 <pre>ALTER TABLE cif_schedules ADD COLUMN (
 deduced_headcode        CHAR(4) NOT NULL DEFAULT '',
 deduced_headcode_status CHAR(1) NOT NULL DEFAULT '');
