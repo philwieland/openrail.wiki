@@ -4,8 +4,12 @@ Most of the changes are minor improvements, bug-fixes and improved resilience.
 ====Upgrade Procedure====
 * Download all the files from GIT.
 * <tt>make</tt>
+* Halt the streamed data feeds by entering the following commands:
+<pre>sudo echo vtd > /tmp/stompy.cmd
+sudo pkill -SIGUSR1 ^stompy\$
+</pre>
 * <tt>./release archdb && ./release cifdb && ./release stompy && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail</tt>
-* If message logging in stompy is required, add the following line to the config file, with true to enable logging of each topic.  If no logging is required you can use <tt>false;false;false</tt> or just omit hte line altogether.
+* If message logging in stompy is required, add the following line to the config file, with true to enable logging of each topic.  If no logging is required you can use <tt>false;false;false</tt> or just omit the line altogether.
  stomp_topic_log: true;false;false
 ====Full List Of Changes====
 SVN revision 635
