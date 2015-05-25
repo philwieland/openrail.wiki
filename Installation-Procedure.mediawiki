@@ -1,4 +1,4 @@
-The following procedure applies to release W117.
+The following procedure applies to release W524.
 
 ===Set Up Directories and Build===
 
