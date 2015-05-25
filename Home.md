@@ -16,6 +16,6 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release W117
-See [[Release W117]] for details.
+### New Release W524
+See [[Release W524]] for details.
 
