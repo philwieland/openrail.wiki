@@ -32,10 +32,9 @@ The following procedure applies to release W524.
 * Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail &lt; cape.sql</tt>
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
-* <tt>sudo corpusdb</tt>
-* Read the log <tt>/var/log/garner/corpusdb.log</tt> to make sure this was successful.
+* <tt>sudo corpusdb -pi</tt>
 * <tt>sudo cifdb -rp</tt>
-* <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
+* <tt>sudo cifdb -api</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
 * Add root cron jobs as follows 
  08 05 *  *  *        /usr/sbin/cifdb 
