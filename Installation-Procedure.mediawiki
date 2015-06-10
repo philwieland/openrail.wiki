@@ -78,6 +78,7 @@ See Apache-setup.txt for an example.  This info will go in <tt>/etc/apache2/site
 * <tt>cd /etc/apache2/mods-enabled</tt>
 * <tt>sudo ln -s ../mods-available/rewrite.load rewrite.load</tt>
 * <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first password entry.)
+* <tt>sudo a2enmod cgi</tt>  (Some distributions don't have cgi enabled by default.)
 * restart apache
 * cd back to where you built the openrail software and <tt>./release liverail && ./release livesig && ./release railquery</tt> 
 
