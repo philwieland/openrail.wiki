@@ -1,7 +1,7 @@
 The following procedure applies to release W524.
 
 ===Prerequisites===
-* A linux box with MySQL and apache2 webserver installed.  Any debian or debian-derived distribution should be fine.  Other tools you will need include git, make, gcc and m4.  The system should also have an operational MTA, so that <tt>send</tt> can be used to send emails.
+* A linux box with MySQL and apache2 webserver installed.  Any debian or debian-derived distribution should be fine.  Other tools you will need include git, make, gcc and m4.  The system should also have an operational MTA, so that <tt>mail</tt> can be used to send emails.
 * A login to Network Rail's open data, which can be obtained from https://datafeeds.networkrail.co.uk/ntrod/login
 
 ===Set Up Directories and Build===
