@@ -2,7 +2,6 @@
 
 * The currently hard-coded special treatment of my home station should be replaced by a home TIPLOC list in the config file.
 * Provide the ability to subscribe to email reports about a specified station or train.
-* System performance is gradually slowing as the database tables get bigger and bigger.  Program archdb will move redundant timetable information and old TRUST data into "archive" tables.
 * The use of the schedule id field to link trust activations to schedules means that a reload of the timetable will break all historic train running records.  Instead, the CIF_schedule_UID should be used.
 * The <tt>service-report</tt> program produces its output in html, specifically designed for insertion into pages of my web site at http://nw-sparks.co.uk.  It is therefore unlikely to be of much use to anyone else without modification.  Nonetheless, it provides an example of how to process the database data and derive statistics.
 
