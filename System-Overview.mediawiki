@@ -37,6 +37,9 @@ Find database records older than a specified age and archive or delete them.
 ==liverail==
 Web display of timetable and train running information.
 
+==railquery==
+Web display of various database searches and analyses.
+
 ==livesig==
 Web display of signalbox diagrams.
 
@@ -49,3 +52,6 @@ This program creates a report on the quality of the passenger train service at a
 This daemon creates simple web pages providing live information on the trains at a few locations.  The pages are specifically designed for use on bottom-of-the-range smart-phones.  The pages are updated on the server regularly, but the phone user has to refresh their browser to get an update.
 
 Once again, this program is not likely to be useful for anyone else; the layout of each page produced is hard coded for the specific location, and it certainly wouldn't scale to cover the whole country.  However, it is another example of an application using the data in the database and making it available in a different form.
+
+For a sample of this program's output, see http://www.charlwoodhouse.co.uk/huyton.html
+
