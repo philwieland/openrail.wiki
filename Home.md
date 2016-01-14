@@ -7,7 +7,7 @@ A suite of programmes to collect and analyse open rail data.
 * tddb - Collect train describer information and record in database.
 * archdb - Archive database records older than a specified age.
 * liverail - Web display of timetable and train running information.
-* livesig - Web display of signalbox diagram.
+* livesig - Web display of signalbox diagrams.
 * service-report - Provide a report on the quality of the passenger train service at a specified station.
 
 This whole set of software is very much a work in progress, and will be updated at the author's convenience.  It should be considered as example code to help you build an open rail data system, rather than as a fully-functioning product - Although it does pretty much work out of the box.
