@@ -1,0 +1,51 @@
+=Data Processing=
+There are two types of data provided by Network Rail:  
+* Static data is obtained by downloading a file from a Network Rail server.
+* Streamed data is received using the STOMP protocol and arrives as a continuous stream.
+The Openrail system consists of a number of programs, running on a linux server.  Some are concerned with collecting the data from Network Rail, and others use this data to provide reports and live displays.
+
+=Receiving Static Data=
+==cifdb==
+Timetable information is provided by Network Rail in the form of a large JSON file.  Every day two files are available, a full timetable and a list of updates since yesterday.  cifdb can process either of these, the normal mode of operation is to process the full timetable once and then run as a cron job daily to apply the updates.
+
+Timetable data is also received in the VSTP stream.
+
+==corpusdb==
+The corpus is a list of railway locations, and provides the link between the various methods of indicating a location (Such as the 3-alpha used on public interfaces, TIPLOC codes, STANOX numbers.) and also provides a human-readable name.  corpusdb downloads this information and records it in the database.
+
+In normal operation, corpusdb is run once a month, to update the database.
+
+=Receiving Streamed Data=
+==stompy==
+This daemon is effectively a STOMP intermediary.  It connects to the Network Rail STOMP server and subscribes to whatever streams are required.  (Typically we will subscribe to a VSTP feed, a TRUST feed and a TD feed.)  The messages received are streamed to client applications over a socket interface using a very simple protocol.
+
+The most important function of stompy is to buffer messages if the client application is not able to process them.  This can occur for a number of reasons such as database performance issues, application shut down to replace it with a new version, etc.  A small number of messages can be queued in memory, if there are more than this the messages are stored on disc, the final limit on queue length being the disc size.  Messages are retained in the queue until the client application acknowledges that it has received '''and processed''' the message.
+
+==vstpdb==
+This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.
+
+==trustdb==
+This daemon is a stompy client.  It receives a stream of TRUST messages which provide live information on train movements, and records them in the database.
+
+==tddb==
+This daemon is a stompy client.  It receives a stream of TD (Train Describer) messages which provide live information from the signalling systems, and records them in the database.
+
+=Processing and Using The Stored Data=
+==archdb==
+Find database records older than a specified age and archive or delete them.
+
+==liverail==
+Web display of timetable and train running information.
+
+==livesig==
+Web display of signalbox diagrams.
+
+==service-report==
+This program creates a report on the quality of the passenger train service at a specified station for a specified month.  Its output is an html fragment, which can be included in a web page.  http://www.nw-sparks.co.uk/perf_1512.shtml shows how I use this program.  As it stands it is unlikely to be useful to anyone else, but it can be used as an exemplar demonstrating how to read and analyse the information in the database.
+
+==limed==
+(This program will be provided in the next release.  If you are particularly interested drop me an email and I'll supply the code in the mean time.)
+
+This daemon creates simple web pages providing live information on the trains at a few locations.  The pages are specifically designed for use on bottom-of-the-range smart-phones.  The pages are updated on the server regularly, but the phone user has to refresh their browser to get an update.
+
+Once again, this program is not likely to be useful for anyone else; the layout of each page produced is hard coded for the specific location, and it certainly wouldn't scale to cover the whole country.  However, it is another example of an application using the data in the database and making it available in a different form.
