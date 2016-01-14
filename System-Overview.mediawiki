@@ -8,7 +8,7 @@ The Openrail system consists of a number of programs, running on a linux server.
 ==cifdb==
 Timetable information is provided by Network Rail in the form of a large JSON file.  Every day two files are available, a full timetable and a list of updates since yesterday.  cifdb can process either of these, the normal mode of operation is to process the full timetable once and then run as a cron job daily to apply the updates.
 
-Timetable data is also received in the VSTP stream.
+Timetable data is also received in the VSTP stream - See vstpdb below.
 
 ==corpusdb==
 The corpus is a list of railway locations, and provides the link between the various methods of indicating a location (Such as the 3-alpha used on public interfaces, TIPLOC codes, STANOX numbers.) and also provides a human-readable name.  corpusdb downloads this information and records it in the database.
