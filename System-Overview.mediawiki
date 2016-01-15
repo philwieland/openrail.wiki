@@ -21,6 +21,7 @@ This daemon is effectively a STOMP intermediary.  It connects to the Network Rai
 
 The most important function of stompy is to buffer messages if the client application is not able to process them.  This can occur for a number of reasons such as database performance issues, application shut down to replace it with a new version, etc.  A small number of messages can be queued in memory, if there are more than this the messages are stored on disc, the final limit on queue length being the disc size.  Messages are retained in the queue until the client application acknowledges that it has received '''and processed''' the message.
 
+It should be noted that stompy is '''not''' a fully featured STOMP client, and it complies with just enough of the standard to work with the Network Rail service.
 ==vstpdb==
 This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.
 
