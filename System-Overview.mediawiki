@@ -23,7 +23,7 @@ The most important function of stompy is to buffer messages if the client applic
 
 It should be noted that stompy is '''not''' a fully featured STOMP client, and it complies with just enough of the standard to work with the Network Rail service.
 ==vstpdb==
-This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.
+This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.  The schedules received via vstpdb are stored in the same database tables as the schedules received by cifdb.  Programs querying the schedule database do not need to differentiate between the different sources.
 
 ==trustdb==
 This daemon is a stompy client.  It receives a stream of TRUST messages which provide live information on train movements, and records them in the database.
