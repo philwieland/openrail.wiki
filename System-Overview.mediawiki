@@ -6,8 +6,10 @@ The Openrail system consists of a number of programs, running on a linux server.
 
 =Receiving Static Data=
 ==cifdb==
-Timetable information is provided by Network Rail in the form of a large JSON file.  Every day two files are available, a full timetable and a list of updates since yesterday.  cifdb can process either of these, the normal mode of operation is to process the full timetable once and then run as a cron job daily to apply the updates.
+Timetable information is provided by Network Rail in the form of a large CIF file consisting of timetable data in "punched card" 80 column formst.  Each day a list of updates since yesterday is provided, on Fridays a full timetable download is also available.  cifdb can process either of these, the normal mode of operation is to process the full timetable once and then run as a cron job daily to apply the updates.
 
+The same timetable data (but with a full timetable available every day) is also published in JSON format.  This feed has a tendency to be less reliable then the CIF feed, and it also contains slightly less data, so the CIF file is preferred.  However, a program jsondb is available which can process these.  cifdb or jsondb is an either/or choice, '''DO NOT''' run both on the same database.
+ 
 Timetable data is also received in the VSTP stream - See vstpdb below.
 
 ==corpusdb==
@@ -22,8 +24,9 @@ This daemon is effectively a STOMP intermediary.  It connects to the Network Rai
 The most important function of stompy is to buffer messages if the client application is not able to process them.  This can occur for a number of reasons such as database performance issues, application shut down to replace it with a new version, etc.  A small number of messages can be queued in memory, if there are more than this the messages are stored on disc, the final limit on queue length being the disc size.  Messages are retained in the queue until the client application acknowledges that it has received '''and processed''' the message.
 
 It should be noted that stompy is '''not''' a fully featured STOMP client, and it complies with just enough of the standard to work with the Network Rail service.
+
 ==vstpdb==
-This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.  The schedules received via vstpdb are stored in the same database tables as the schedules received by cifdb.  Programs querying the schedule database do not need to differentiate between the different sources.
+This daemon is a stompy client.  It receives a stream of VSTP (Very Short Term Planning) timetable updates and records them in the timetable database.  The schedules received via vstpdb are stored in the same database tables as the schedules received by cifdb.  Programs querying the schedule database generally do not need to differentiate between the different sources.
 
 ==trustdb==
 This daemon is a stompy client.  It receives a stream of TRUST messages which provide live information on train movements, and records them in the database.
