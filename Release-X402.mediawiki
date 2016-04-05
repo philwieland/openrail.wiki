@@ -11,7 +11,7 @@ To upgrade a live system running the previous release (W524) just requires a few
 * Edit the config file to match the new syntax.  See <tt>example.conf</tt>
 * <tt>./release stompy && ./release cifdb && ./release corpusdb && ./release archdb && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail && ./release railquery  && ./release limed</tt>
 ====Full List Of Changes====
-SVN revision 782
+SVN revision 787
 * archdb
 ** Added -d option, to delete records instead of archiving.
 ** Better reporting of abort due to disc space.
