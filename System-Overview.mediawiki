@@ -51,11 +51,9 @@ Web display of signalbox diagrams.
 This program creates a report on the quality of the passenger train service at a specified station for a specified month.  Its output is an html fragment, which can be included in a web page.  http://www.nw-sparks.co.uk/perf_1512.shtml shows how I use this program.  As it stands it is unlikely to be useful to anyone else, but it can be used as an exemplar demonstrating how to read and analyse the information in the database.
 
 ==limed==
-(This program will be provided in the next release.  If you are particularly interested drop me an email and I'll supply the code in the mean time.)
-
 This daemon creates simple web pages providing live information on the trains at a few locations.  The pages are specifically designed for use on bottom-of-the-range smart-phones.  The pages are updated on the server regularly, but the phone user has to refresh their browser to get an update.
 
 Once again, this program is not likely to be useful for anyone else; the layout of each page produced is hard coded for the specific location, and it certainly wouldn't scale to cover the whole country.  However, it is another example of an application using the data in the database and making it available in a different form.
 
-For a sample of this program's output, see http://www.charlwoodhouse.co.uk/HUYTON.html
+For a live sample of this program's output, see http://www.charlwoodhouse.co.uk/HUYTON.html
 
