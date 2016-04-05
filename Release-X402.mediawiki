@@ -5,10 +5,6 @@
 * Download all the files from GIT.
 * <tt>make</tt>
 * Edit the config file to match the new syntax.  See <tt>example.conf</tt>
-* Stop streamed data feeds by entering the following:
-<pre>sudo echo vtd > /tmp/stompy.cmd
-sudo pkill -SIGUSR1 ^stompy\$
-</pre>
 * <tt>./release stompy && ./release cifdb && ./release corpusdb && ./release archdb && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail && ./release railquery  && ./release limed</tt>
 ====Full List Of Changes====
 SVN revision 635
