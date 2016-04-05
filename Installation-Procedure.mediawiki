@@ -44,7 +44,7 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * <tt>sudo cp _etc_init.d_tddb /etc/init.d/tddb</tt>
-* <tt>sudo cp _etc_init.d_limed /etc/init.d/tddb</tt>
+* <tt>sudo cp _etc_init.d_limed /etc/init.d/limed</tt>
 * <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
