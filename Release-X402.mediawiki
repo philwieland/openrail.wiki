@@ -1,0 +1,53 @@
+====Major Changes====
+The syntax of the configuration file has been changed.
+====Upgrade Procedure====
+* Download all the files from GIT.
+* <tt>make</tt>
+* Edit the config file to match the new syntax.
+* Stop streamed data feeds by entering the following:
+<pre>sudo echo vtd > /tmp/stompy.cmd
+sudo pkill -SIGUSR1 ^stompy\$
+</pre>
+* <tt>./release stompy && ./release cifdb && ./release corpusdb && ./release archdb && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail && ./release railquery</tt>
+====Full List Of Changes====
+SVN revision 635
+* archdb X328
+* cifdb W501
+** Bug:  Report for failed fetch includes spurious sequence number.
+** With -i insecure option, insecure download is only used if secure one fails.
+** Support for deduced_headcode.
+** Correctly detect and handle failure to uncompress the downloaded file.
+** Speed up -a operation and protect against db failures by putting the whole lot in one transaction.
+** Slightly enhanced Huyton change reporting.
+* corpusdb W422
+** Add -i command line option - Insecure mode.
+** Correctly handle failure to uncompress the downloaded file.
+* liverail W524
+** Bug:  String overrun on train with long from and to locations.
+** Bug:  In summary display, a train from and to here (e.g. Shunt move) is marked "From" at both entries.
+** Advanced Search functionality removed to new railquery program.
+** Bug:  Last minute schedule changes can occur without changing the display_handle, so are not reflected in smart update displays.
+** Bug:  A train which calls twice, on different service days will have both calls displayed on both days.
+** Support for deduced_headcode.
+* livesig W428
+** "Not found." train details are cached in the client for a shorter time.
+** Bug: Client caching of train details fails when cache is full.
+** Where more than one berth shows the same train, don't show it multiple times in the info panel.
+** Indication of new items in the info panel by colour.
+** Requests for unknown map names (e.g. old ones.) result in an explanatory page.
+** Eliminate map-dependency in livesig.js, making it determine the type of a signalling bit (Signal or route) from the svg.
+** Eliminate map-dependency in livesig.c, client provides list of describers and TIPLOCs determined from the svg in requests.
+** Map 3 added.
+* railquery W507
+** New database query cgi program.  Not yet complete.
+* service-report W521
+** Migrated liverail changes for train calls twice.
+* tddb W415
+** Add WA describer.
+** Revised timings for hold-off on loss of stompy connection.
+* trustdb W330
+** Bug: Activation can be matched to a "Cancelled" schedule.
+** Support for deduced_headcode.
+* vstpdb W415
+** Support for deduced_headcode.
+** Revised timings for hold-off on loss of stompy connection.
