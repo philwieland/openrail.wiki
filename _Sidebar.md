@@ -4,7 +4,7 @@
 
 [Installation Procedure](https://github.com/philwieland/openrail/wiki/Installation-Procedure)
 
-[Latest Release (W524)](https://github.com/philwieland/openrail/wiki/Release-W524)
+[Latest Release (X402)](https://github.com/philwieland/openrail/wiki/Release-X402)
 
 [Future Developments and Known Issues](https://github.com/philwieland/openrail/wiki/Future-Developments-and-Known-Issues)
 
