@@ -3,7 +3,7 @@
 * Schedule data is now collected using CIF (Common Interface Format) "punched card" files instead of the JSON-formatted files.
 * Added new programs:
 ** jsondb is the old cifdb which downloads JSON files, retained in case any users prefer this.  '''Do not''' run both jsondb and cifdb on the same database.
-** limed.
+** limed.  See https://github.com/philwieland/openrail/wiki/System-Overview#limed
 ====Upgrade Procedure====
 * Download all the files from GIT.
 * <tt>make</tt>
