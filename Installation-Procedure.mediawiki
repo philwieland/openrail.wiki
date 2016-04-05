@@ -1,4 +1,4 @@
-The following procedure applies to release W524.
+The following procedure applies to release X402.
 
 ===Prerequisites===
 * A linux box with MySQL and apache2 webserver installed.  Any debian or debian-derived distribution should be fine.  Other tools you will need include git, make, gcc and m4.  The system should also have an operational MTA, so that <tt>mail</tt> can be used to send emails.
@@ -6,19 +6,7 @@ The following procedure applies to release W524.
 
 ===Set Up Directories and Build===
 
-* Create a config file <tt>/etc/openrail.conf</tt> containing the following information.  Substitute the appropriate values for <tt>aaaaa</tt> etc.  <tt>xxxxx</tt> will probably be <tt>localhost</tt> unless you want to run the database on a different server.
- db_name: rail
- db_user: bbbbb
- db_password: ccccc
- db_server: xxxxx
- nr_user: nnnnn
- nr_password: mmmmm
- report_email: aaaaa@eeeee
- debug: false
- stomp_topics: VSTP_ALL;TRAIN_MVT_ALL_TOC;TD_ALL_SIG_AREA
- stomp_topic_names: VSTP;TRUST;TD
- stomp_topic_log: true;false;false
-If you wish reports to go to more than one address put them all on the report_email: line, delimited by spaces.
+* Create a config file <tt>/etc/openrail.conf</tt> derived from example.conf.  Substitute the appropriate values for <tt>aaaaa</tt> etc.  <tt>xxxxx</tt> will probably be <tt>localhost</tt> unless you want to run the database on a different server.
 * <tt>sudo mkdir -p /var/log/garner</tt> This is where all the log files will go.
 * <tt>sudo mkdir -p /var/backup</tt> This is where database backups will be stored.
 * cd into the directory where you've put all the source from GIT.
@@ -39,11 +27,10 @@ If you wish reports to go to more than one address put them all on the report_em
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb -p</tt>
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo corpusdb -pi</tt> 
-* <tt>sudo cifdb -rp</tt>
 * <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
 * Add root cron jobs as follows 
- 08 05 *  *  *        /usr/sbin/cifdb -i
+ 08 02 *  *  *        /usr/sbin/cifdb -i
  50 00 12 *  *        /usr/sbin/corpusdb -i 
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 
@@ -57,15 +44,18 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * <tt>sudo cp _etc_init.d_tddb /etc/init.d/tddb</tt>
+* <tt>sudo cp _etc_init.d_limed /etc/init.d/tddb</tt>
 * <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
 * <tt>sudo update-rc.d tddb defaults</tt>
+* <tt>sudo update-rc.d limed defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
 * <tt>./release trustdb</tt>
 * <tt>./release vstpdb</tt>
 * <tt>./release tddb</tt>
+* <tt>./release limed</tt>
 
 Stompy will now be collecting the streamed data, and making it available for vstpdb, trustdb and tddb to insert into the database.
 
