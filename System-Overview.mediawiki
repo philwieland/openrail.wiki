@@ -9,7 +9,7 @@ The Openrail system consists of a number of programs, running on a linux server.
 Timetable information is provided by Network Rail in the form of a large CIF file consisting of timetable data in "punched card" 80 column formst.  Each day a list of updates since yesterday is provided, on Fridays a full timetable download is also available.  cifdb can process either of these, the normal mode of operation is to process the full timetable once and then run as a cron job daily to apply the updates.
 
 The same timetable data (but with a full timetable available every day) is also published in JSON format.  This feed has a tendency to be less reliable then the CIF feed, and it also contains slightly less data, so the CIF file is preferred.  However, a program jsondb is available which can process these.  cifdb or jsondb is an either/or choice, '''DO NOT''' run both on the same database.
- 
+
 Timetable data is also received in the VSTP stream - See vstpdb below.
 
 ==corpusdb==
