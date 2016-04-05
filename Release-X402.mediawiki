@@ -7,7 +7,7 @@
 * Edit the config file to match the new syntax.  See <tt>example.conf</tt>
 * <tt>./release stompy && ./release cifdb && ./release corpusdb && ./release archdb && ./release vstpdb && ./release trustdb && ./release tddb && ./release livesig && ./release liverail && ./release railquery  && ./release limed</tt>
 ====Full List Of Changes====
-SVN revision 635
+SVN revision 782
 * archdb
 ** Added -d option, to delete records instead of archiving.
 ** Better reporting of abort due to disc space.
