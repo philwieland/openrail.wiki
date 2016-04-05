@@ -27,12 +27,16 @@ SVN revision 782
 ** Where a schedule which has a deduced headcode is altered or overlaid, add the same deduced headcode to the new schedule.
 ** Switch to downloading raw CIF files instead of JSON format.
 ** Collect change en route records.
+* jsondb
+** New program.
+
 * liverail
 ** Where location is not a timing reporting point for a train, deduce whether train has passed, and time.
 ** Remove redundant Huyton special mode.
 ** Bug: A train off-route will always be indicated as on time.  The "var" field is not valid when off-route, so display "Off route" instead.
 ** Handling for the TRUST messages previously ignored.  (Change id and Change origin.)  Display them on the schedule page with the rest of the live data.
 ** Handle change en route records.
+
 * livesig 
 ** Don't update if display is hidden.
 ** Existence of maps is no longer hard-coded, but is determined at run time.
@@ -63,3 +67,6 @@ SVN revision 782
 ** Remove the MINOR alarms for unexpected berth changes, too many of these are BAU.
 ** Translate obfuscated headcode to true headcode using the obfuscation lookup table before recording berth value in the database.
 ** Blanking of all berths on feed failure removed, as this loses long-standing berth values.
+
+* limed
+** New program.
