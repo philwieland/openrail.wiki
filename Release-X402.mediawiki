@@ -5,6 +5,7 @@
 ** jsondb is the old cifdb which downloads JSON files, retained in case any users prefer this.  '''Do not''' run both jsondb and cifdb on the same database.
 ** limed.  See https://github.com/philwieland/openrail/wiki/System-Overview#limed
 ====Upgrade Procedure====
+To upgrade a live system running the previous release (W524) just requires a few steps:
 * Download all the files from GIT.
 * <tt>make</tt>
 * Edit the config file to match the new syntax.  See <tt>example.conf</tt>
