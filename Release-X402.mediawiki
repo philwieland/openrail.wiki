@@ -50,8 +50,8 @@ SVN revision 782
 *** Then delete all entries older than 18 hours in the obfuscation lookup table.
 ** Detect and better handle activation of cancelled schedules.  This is BAU so don't log it.
 ** Bug:  "Deduced schedule 4708753 already has an activation recorded" is wrong where movement is old.  Ignore movements older than 8 hours.
-** Deduced activation should update obfuscation table in the same way as a normal activation does.  '''Build X327'''
-** Revised deduced activation search, more precise checking of times.   '''Build X327'''
+** Deduced activation should update obfuscation table in the same way as a normal activation does.
+** Revised deduced activation search, more precise checking of times.
 
 * vstpdb
 ** Huyton reports controlled by config option "huyton_reports".
