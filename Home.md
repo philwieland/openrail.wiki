@@ -19,5 +19,3 @@ See also [[Future Developments and Known Issues]].
 ### New Release X402
 See [[Release X402]] for details.
 
-### Regression
-Due to a regression introduced in release X402, none of the daemons (stompy, vstpdb, trustdb, tddb and limed) will function correctly in debug mode.  Make sure that the debug command in the config file is commented out before starting any of these.
