@@ -22,7 +22,7 @@ The following procedure applies to release X402.
 
 ===Create Timetable Database, Updated Daily===
 
-* Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.  <tt>mysql -u bbbbb -p rail &lt; location_data.sql</tt>
+* Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.  <tt>curl -L "http://trains.barrycarlyon.co.uk/downloads/location_data.sql" &gt location_data.sql</tt> and then <tt>mysql -u bbbbb -p rail &lt; location_data.sql</tt>
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail &lt; cape.sql</tt>
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb -p</tt>
