@@ -31,7 +31,7 @@ The following procedure applies to release X402.
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo corpusdb -pi</tt> 
 * <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
-** If this fails with <tt>Error 2013: Lost connection to MySQL server during query</tt> you may want to add <tt>net_read_timeout = 64</tt> into <tt>/etc/mysql/my.cnf</tt> and stop and start mysqld, then try cifdb again.
+** If this fails with <tt>Error 2013: Lost connection to MySQL server during query</tt> you may want to add <tt>net_read_timeout = 128</tt> into <tt>/etc/mysql/my.cnf</tt> and stop and start mysqld, then try cifdb again.
 * Add root cron jobs as follows 
  08 02 *  *  *        /usr/sbin/cifdb -i
  50 00 12 *  *        /usr/sbin/corpusdb -i 
