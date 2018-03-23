@@ -22,7 +22,7 @@ The following procedure applies to release X402.
 
 ===Create Timetable Database, Updated Daily===
 
-* Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.
+* Import the location_data table, downloaded from  http://trains.barrycarlyon.co.uk/data/locations/  into the database.  (N.B. This web site seems to be down at the time of writing.  If you can't get this table, email me and I'll send you my copy.)
  curl -L "http://trains.barrycarlyon.co.uk/downloads/location_data.sql" > location_data.sql
  mysql -u bbbbb -p rail < location_data.sql
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail < cape.sql</tt>
@@ -38,7 +38,7 @@ The following procedure applies to release X402.
 
 This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
 
-===Add streamed VSTP and Train Movement Data===
+===Add streamed VSTP, TRUST and Train Describer Feeds===
 
 Part one of the installation must be complete before this is started.
 
