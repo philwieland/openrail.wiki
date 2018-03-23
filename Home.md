@@ -12,10 +12,12 @@ A suite of programmes to collect and analyse open rail data.
 
 This whole set of software is very much a work in progress, and will be updated at the author's convenience.  It should be considered as example code to help you build an open rail data system, rather than as a fully-functioning product - Although it does pretty much work out of the box.
 
+To see the system in action, go to http://www.charlwoodhouse.co.uk/
+
 For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release X402
-See [[Release X402]] for details.
+### New Release Z218
+See [[Release Z218]] for details.
 
