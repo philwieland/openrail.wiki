@@ -2,6 +2,7 @@
 * Added new programs:
 ** manage.  A script to simplify management tasks such as starting daemons and monitoring log files. 
 ** ops.  A new web page to help with operational control of the system.
+* The selection of which describers to process from the TD stream is controlled from a web page instead of being hard-coded.
 ====Upgrade Procedure====
 To upgrade a live system running the previous release (X402):
 * Download all the files from GIT.
