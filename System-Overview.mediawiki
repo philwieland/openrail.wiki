@@ -57,3 +57,8 @@ Once again, this program is not likely to be useful for anyone else; the layout 
 
 For a live sample of this program's output, see http://www.charlwoodhouse.co.uk/HUYTON.html
 
+=System Management=
+==ops==
+This simple program provides a web page which the system admins can use to configure what processing is applied to each describer in the TD feed, and to set up message banners, for example during outages.
+==manage==
+This is a basic script which simplifies administrative operations such as starting and stopping daemons, and tailing log files.
