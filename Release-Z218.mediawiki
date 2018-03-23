@@ -12,7 +12,7 @@ To upgrade a live system running the previous release (X402):
 <pre>sudo echo td > /tmp/stompy.cmd
 sudo pkill -SIGUSR1 ^stompy\$</pre>
 (Or you can use the new manage utility.)
-* ./release vstpdb
+* <tt>./release vstpdb</tt>
 * Monitor the vstpdb log file and you should see it upgrade the database.  This may take some time, wait until it is completed.
 * Perform further database upgrades by running <tt>trust_movement_flags.sql</tt> into a mysql client.
 ** If an error about table correction_ind is reported it can be ignored.
