@@ -1,4 +1,4 @@
-The following procedure applies to release X402.
+The following procedure applies to release Z218.
 
 ===Prerequisites===
 * A linux box with MySQL (or MariaDB) and apache2 webserver installed.  Any debian or debian-derived distribution will be fine, distributions derived from Redhat should be OK as well but I haven't tried them.  Other tools you will need include git, make, gcc and m4.  The system should also have an operational MTA (Mail Transfer Agent), so that <tt>mail</tt> can be used to send emails.
