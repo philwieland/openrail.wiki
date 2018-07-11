@@ -30,6 +30,7 @@ The following procedure applies to release Z218.
 * <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
 * <tt>sudo corpusdb -p</tt>
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo corpusdb -pi</tt>  (This problem usually indicates that the certificates on your server are out of date, and you should probably look in to getting them updated.)
+** If this fails with an error like <tt>MAJOR: Failed to uncompress file:  gzip: /var/tmp/corpusdb-downloaded.json.gz: not in gzip format</tt> you can examine the file <tt>/var/tmp/corpusdb-downloaded.json.gz</tt> which is probably NOT a zip file, and see the error message.  The most likely explanation is that you have failed to log in to the Network Rail server, either your username and password in <tt>/etc/openrail.conf</tt> are wrong or your account is not in the active state.
 * <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
 * Add root cron jobs as follows 
