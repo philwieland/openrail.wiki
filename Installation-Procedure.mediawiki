@@ -16,7 +16,7 @@ The following procedure applies to release Z218.
 ===Set Up Empty Database===
 * Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.  MySQL experts will know more about whether this is a good idea, but without it I ended up with a 40 gigabyte database, all in one file.  I prefer it to be split into a file per table.
 * Restart the mysql daemon.  <tt>sudo /etc/init.d/mysql stop && sudo /etc/init.d/mysql start</tt> 
-* <tt>sudo mysql -p</tt>  You will need the mysql password for the root user here.
+* <tt>sudo mysql -p</tt>  If one has been set up you will need the mysql password for the root user here.
  CREATE DATABASE rail;
  GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
 (Note that the tables within the database will be created by the programs as required.)
