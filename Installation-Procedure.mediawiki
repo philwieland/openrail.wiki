@@ -34,10 +34,10 @@ The following procedure applies to release Z218.
 * <tt>sudo cifdb -ap</tt>   (This last one takes ages.  Luckily you only have to do it once.)
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo cifdb -api</tt> 
 * Add root cron jobs as follows 
- 08 02 *  *  *        /usr/sbin/cifdb -i
- 50 00 12 *  *        /usr/sbin/corpusdb -i 
+ 08 02 *  *  *        /usr/sbin/cifdb 
+ 50 00 12 *  *        /usr/sbin/corpusdb  
  22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
-
+(If you needed the -i option before, append it to cifdb and corpusdb commands here.)
 This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
 
 ===Add streamed VSTP, TRUST and Train Describer Feeds===
