@@ -1,7 +1,7 @@
 The following procedure applies to release Z218.
 
 ===Prerequisites===
-* A linux box with MySQL (or MariaDB) and apache2 webserver installed.  Any debian or debian-derived distribution will be fine, distributions derived from Redhat should be OK as well but I haven't tried them.  Other tools you will need include git, make, gcc and m4.  The following dev packages should be installed: <tt>libcurl4-gnutls-dev libmysqlclient-dev</tt>
+* A linux box with MySQL or MariaDB and apache2 webserver installed.  Any debian or debian-derived distribution will be fine, distributions derived from Redhat should be OK as well but I haven't tried them.  Other tools you will need include git, make, gcc and m4.  The following dev packages should be installed: <tt>libcurl4-gnutls-dev libmysqlclient-dev</tt>
 * The system should also have an operational MTA (Mail Transfer Agent), so that <tt>mail</tt> can be used to send emails.
 * A login to Network Rail's open data, which can be obtained from https://datafeeds.networkrail.co.uk/ntrod/login  The username and password will become <tt>nnnnn</tt> and <tt>mmmmm</tt> in the config file.  The account needs to be in the active state.
 
@@ -14,7 +14,7 @@ The following procedure applies to release Z218.
 * <tt>make</tt>
 
 ===Set Up Empty Database===
-* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.  MySQL experts will know more about whether this is a good idea, but without it I ended up with a 40 gigabyte database, all in one file.  I prefer it to be split into a file per table.
+* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.  MySQL experts will know more about whether this is a good idea, but without it I ended up with a 40 gigabyte database, all in one file.  I prefer it to be split into a file per table.  I think this is unnecessary on more recent database releases which seem to default to one file per table.
 * Restart the mysql daemon.  <tt>sudo /etc/init.d/mysql stop && sudo /etc/init.d/mysql start</tt> 
 * <tt>sudo mysql -p</tt>  If one has been set up you will need the mysql password for the root user here.
  CREATE DATABASE rail;
