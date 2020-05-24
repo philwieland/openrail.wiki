@@ -89,6 +89,6 @@ will do the archiving.  I've tried to make archdb treat the database "gently", s
 To give a guide to what you can expect, my live system contains just over a year of data and the database occupies about 43GB.  As the VPS only has 50G of disc space available, I am having to archive regularly.
 
 ===Firewall===
-The Open Rail system uses tcp connections between some elements.  These are susceptible to unwanted connections from outside, which may interfere with operation.  It is recommended that production systems are protected by a firewall.  In particular, TCP packets to ports 55840 to 55843 from other than localhost should be prevented.
+The Open Rail system uses TCP connections between some elements.  These are susceptible to unwanted connections from outside, which may interfere with operation.  It is recommended that production systems are protected by a firewall.  In particular, TCP packets to ports 55840 to 55843 from other than localhost should be prevented.
 
 After more than six years of service without problems, my live system was suddenly disrupted by repeated connections to one of these ports!
