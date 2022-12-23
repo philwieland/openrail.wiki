@@ -9,6 +9,7 @@
 * stompy sockets are bound to localhost to prevent off-server connections disrupting operation.  This can be disabled in the config file if the system is to be split over multiple servers.
 * The domain name of the Network Rail server is in the config file.
 * Schedules with missing TSC are updated if the information is in a TRUST message.
+* Services cancelled via the VSTP process are shown as cancelled on departure screens, previously they didn't appear.
 * Numerous small tweaks.
 * Removal of redundant limed program.
 * New program cifmerge, still under development, downloads a full CIF timetable, and compares it to what is in the database, reporting any discrepancies.
