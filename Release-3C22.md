@@ -14,7 +14,8 @@
 * New program cifmerge, still under development, downloads a full CIF timetable, and compares it to what is in the database, reporting any discrepancies.
 
 ====Upgrade Procedure====
-To upgrade a live system running the previous release (X402), follow this procedure.  
+
+To upgrade a live system running the previous release (Z), follow this procedure.  
 
 Note that if you are not interested in historic data currently in your database, it would probably be easier to delete all the tables and then follow the installation procedure instead.
 
@@ -25,7 +26,7 @@ Note that if you are not interested in historic data currently in your database,
 * Request stompy to pause the TRUST and TD streams by entering the following:
 <pre>sudo echo td > /tmp/stompy.cmd
 sudo pkill -SIGUSR1 ^stompy\$</pre>
-(Or you can use the new manage utility.)
+(Or you can use the manage utility.)
 * <tt>./release vstpdb</tt>
 * Monitor the vstpdb log file and you should see it upgrade the database.  This may take some time, wait until it is completed.
 * Perform further database upgrades by running <tt>trust_movement_flags.sql</tt> into a mysql client.
