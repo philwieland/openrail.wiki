@@ -1,6 +1,7 @@
 The following procedure applies to release 3C22.
 
 ===Prerequisites===
+
 * A linux box with MySQL or MariaDB and apache2 webserver installed.  Any debian or debian-derived distribution will be fine, distributions derived from Redhat should be OK as well but I haven't tried them.  Other tools you will need include git, make, gcc and m4.  I installed the following packages on a basic Debian 11 system, your list will vary depending on distribution and preferred tools: <tt>mariadb-server  exim4 make m4 mailutils libdbd-mysql-perl git gcc</tt>
 * The following dev packages should be installed: <tt>libcurl4-gnutls-dev default-libmysqlclient-dev</tt>
 * The system should have an operational MTA (Mail Transfer Agent), so that <tt>mail</tt> can be used to send emails.
@@ -15,8 +16,6 @@ The following procedure applies to release 3C22.
 * <tt>make</tt>
 
 ===Set Up Empty Database===
-* Edit <tt>/etc/mysql/my.cnf</tt> and insert the line <tt>innodb_file_per_table = 1</tt> in the [mysqld] section.  MySQL experts will know more about whether this is a good idea, but without it I ended up with a 40 gigabyte database, all in one file.  I prefer it to be split into a file per table.  I think this is unnecessary on more recent database releases which seem to default to one file per table.
-* Restart the mysql daemon.  <tt>sudo /etc/init.d/mysql stop && sudo /etc/init.d/mysql start</tt> 
 * <tt>sudo mysql -p</tt>  If one has been set up you will need the mysql password for the root user here.
  CREATE DATABASE rail;
  GRANT ALL ON rail.* TO bbbbb@xxxxx IDENTIFIED BY 'ccccc';
@@ -28,7 +27,7 @@ The following procedure applies to release 3C22.
  curl -L "http://trains.barrycarlyon.co.uk/downloads/location_data.sql" > location_data.sql
  mysql -u bbbbb -p rail < location_data.sql
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail < cape.sql</tt>
-* <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
+* <tt>./release corpusdb && ./release cifdb && ./release cifmerge</tt>
 * <tt>sudo corpusdb -p</tt>
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo corpusdb -pi</tt>  (This problem usually indicates that the certificates on your server are out of date, and you should probably look in to getting them updated.)
 ** If this fails with an error like <tt>MAJOR: Failed to uncompress file:  gzip: /var/tmp/corpusdb-downloaded.json.gz: not in gzip format</tt> you can examine the file <tt>/var/tmp/corpusdb-downloaded.json.gz</tt> which is probably NOT a zip file, and see the error message.  The most likely explanation is that you have failed to log in to the Network Rail server, either your username and password in <tt>/etc/openrail.conf</tt> are wrong or your account is not in the active state.
@@ -37,10 +36,9 @@ The following procedure applies to release 3C22.
 * Add root cron jobs as follows 
  08 02 *  *  *        /usr/sbin/cifdb 
  50 00 12 *  *        /usr/sbin/corpusdb  
- 22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 (If you needed the -i option before, append it to cifdb and corpusdb commands here.)
 
-This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
+This completes part one of the installation.  You now have a timetable database which is updated daily.
 
 ===Add streamed VSTP, TRUST and Train Describer Feeds===
 
@@ -50,18 +48,15 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * <tt>sudo cp _etc_init.d_tddb /etc/init.d/tddb</tt>
-* <tt>sudo cp _etc_init.d_limed /etc/init.d/limed</tt>
 * <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
 * <tt>sudo update-rc.d tddb defaults</tt>
-* <tt>sudo update-rc.d limed defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
 * <tt>./release trustdb</tt>
 * <tt>./release vstpdb</tt>
 * <tt>./release tddb</tt>
-* <tt>./release limed</tt>
 
 Stompy will now be collecting the streamed data, and making it available for vstpdb, trustdb and tddb to insert into the database.
 
@@ -77,7 +72,7 @@ See Apache-setup.txt for an example.  This info will go in <tt>/etc/apache2/site
 * <tt>sudo htpasswd /etc/apache2/.htallpasswords username</tt> (Add -c switch if this is the first password entry.)
 * <tt>sudo a2enmod cgi</tt>  (Some distributions don't have cgi enabled by default.)
 * restart apache
-* cd back to where you built the openrail software and <tt>./release liverail && ./release livesig && ./release railquery</tt> 
+* cd back to where you built the openrail software and <tt>./release liverail && ./release livesig && ./release livetrain && ./release railquery</tt> 
 
 Now browse to /rail/liverail on your web server and you should see a web page.  Goto /rail/livesig/3 for a signal box diagram.
 
@@ -87,9 +82,5 @@ You need to release archdb <tt>./release archdb</tt> to make it available, then
  sudo archdb -a <days>
 will do the archiving.  I've tried to make archdb treat the database "gently", so that it does not disrupt the streaming of live data.  You can also apply the -d option, in which case the archived records are just deleted.
 
-To give a guide to what you can expect, my live system contains just over a year of data and the database occupies about 43GB.  As the VPS only has 50G of disc space available, I am having to archive regularly.
+To give a guide to what you can expect, my live system contains just over three years of data and the database occupies about 133GB.
 
-===Firewall===
-The Open Rail system uses TCP connections between some elements.  These are susceptible to unwanted connections from outside, which may interfere with operation.  It is recommended that production systems are protected by a firewall.  In particular, TCP packets to ports 55840 to 55843 from other than localhost should be prevented.
-
-After more than six years of service without problems, my live system was suddenly disrupted by repeated connections to one of these ports!
