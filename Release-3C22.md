@@ -1,10 +1,18 @@
-'''This release is currently under test'''
+'''This release is currently under test - Not recommended for a live system'''
 
-====Major Changes====
-* Added new programs:
-** manage.  A script to simplify management tasks such as starting daemons and monitoring log files. 
-** ops.  A new web page to help with operational control of the system.
-* The selection of which describers to process from the TD stream is controlled from a web page instead of being hard-coded.
+====Changes====
+* Recognise and correct strange speed values in VSTP schedules.
+* Accelerated recovery after loss of STOMP feeds.
+* Accelerated processing of updates to CIF associations.
+* New CGI program livetrain provides an improved display of schedule and running information.
+* Config file can have Microsoft line endings.
+* stompy sockets are bound to localhost to prevent off-server connections disrupting operation.  This can be disabled in the config file if the system is to be split over multiple servers.
+* The domain name of the Network Rail server is in the config file.
+* Schedules with missing TSC are updated if the information is in a TRUST message.
+* Numerous small tweaks.
+* Removal of redundant limed program.
+* New program cifmerge, still under development, downloads a full CIF timetable, and compares it to what is in the database, reporting any discrepancies.
+
 ====Upgrade Procedure====
 To upgrade a live system running the previous release (X402), follow this procedure.  
 
