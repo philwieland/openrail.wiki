@@ -1,4 +1,4 @@
-The following procedure applies to release Z218.
+The following procedure applies to release 3C22.
 
 ===Prerequisites===
 * A linux box with MySQL or MariaDB and apache2 webserver installed.  Any debian or debian-derived distribution will be fine, distributions derived from Redhat should be OK as well but I haven't tried them.  Other tools you will need include git, make, gcc and m4.  The following dev packages should be installed: <tt>libcurl4-gnutls-dev libmysqlclient-dev</tt>
