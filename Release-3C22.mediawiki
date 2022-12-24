@@ -20,6 +20,7 @@ To upgrade a live system running the previous release (Z218), follow this proced
 
 Note that if you are not interested in historic data currently in your database, it would probably be easier to delete all the tables and then follow the installation procedure instead.
 
+* Edit <tt>/etc/openrail.conf</tt> to include the new directive <tt>nr_server  datafeeds.networkrail.co.uk</tt>
 * Download all the files from GIT.
 * <tt>make</tt>
 * <tt>./release cifdb && ./release corpusdb && ./release archdb && ./release cifmerge</tt>
