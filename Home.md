@@ -18,6 +18,6 @@ For installation advice see [[Installation Procedure]].
 
 See also [[Future Developments and Known Issues]].
 
-### New Release Z218
-See [[Release Z218]] for details.
+### New Release 3C22
+See [[Release 3C22]] for details.
 
