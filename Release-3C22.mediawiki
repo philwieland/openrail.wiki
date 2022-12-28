@@ -30,11 +30,11 @@ sudo pkill -SIGUSR1 ^stompy\$</pre>
 (Or you can use the manage utility.)
 * <tt>./release vstpdb</tt>
 * Monitor the vstpdb log file and you should see it upgrade the database.  This may take some time, wait until it is completed.
-* <tt>./release trustdb && ./release tddb && ./release liverail && ./release railquery && ./release livesig && ./release livetrain && ./release ops</tt>
 * Edit the apache config to add new rewrite rules as follows:
 <pre>RewriteRule     ^/rail/livetrain(.*)$       /usr/lib/cgi-bin/livetrain.cgi [E=PARMS:$1]
 RewriteRule     ^/rail/ops(.*)$             /usr/lib/cgi-bin/secure/ops.cgi [E=PARMS:$1]</pre>
 * Restart apache.
+* <tt>./release trustdb && ./release tddb && ./release liverail && ./release railquery && ./release livesig && ./release livetrain && ./release ops</tt>
 
 
 
