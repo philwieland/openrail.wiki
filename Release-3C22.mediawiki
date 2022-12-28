@@ -5,7 +5,7 @@
 * New CGI program livetrain provides an improved display of schedule and running information for an individual service.
 * New CGI program ops to aid management of train describers and notification banners.
 * Config file can have Microsoft line endings.
-* stompy sockets are bound to localhost to prevent off-server connections disrupting operation.  This can be disabled in the config file if the system is to be split over multiple servers.
+* stompy sockets are bound to localhost to prevent off-server connections disrupting operation.  This restriction can be disabled in the config file if the system is to be split over multiple servers.
 * The domain name of the Network Rail server is controlled in the config file, instead of being hard-coded.
 * Schedules with missing TSC are updated if the information is in a TRUST message.
 * Services cancelled via the VSTP process are shown and counted as cancelled on departure screens, previously they didn't appear.
