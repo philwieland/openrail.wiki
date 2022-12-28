@@ -17,7 +17,7 @@
 
 To upgrade a live system running the previous release (Z218), follow this procedure.  
 
-Note that if you are not interested in historic data currently in your database, it would probably be easier to delete all the tables and then follow the installation procedure instead.
+Note that if you are not interested in historic data currently in your database, it would probably be easier to delete all the data and then follow the installation procedure instead.
 
 * Edit <tt>/etc/openrail.conf</tt> to include the new directive <tt>nr_server  datafeeds.networkrail.co.uk</tt>
 * Download all the files from GIT.
