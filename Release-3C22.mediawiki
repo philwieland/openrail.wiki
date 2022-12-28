@@ -1,4 +1,4 @@
-====Changes====
+====Changes Since The Previous Release====
 * Recognise and correct strange speed values in VSTP schedules.
 * Accelerated recovery after loss of STOMP feeds.
 * Accelerated processing of updates to CIF associations.
