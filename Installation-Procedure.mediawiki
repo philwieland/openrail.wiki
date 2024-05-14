@@ -27,7 +27,7 @@ The following procedure applies to release Z218.
  curl -L "http://trains.barrycarlyon.co.uk/downloads/location_data.sql" > location_data.sql
  mysql -u bbbbb -p rail < location_data.sql
 * Import the table of cancellation reasons.  <tt>mysql -u bbbbb -p rail < cape.sql</tt>
-* <tt>./release corpusdb && ./release cifdb && ./release dump-rail</tt>
+* <tt>./release corpusdb && ./release cifdb</tt>
 * <tt>sudo corpusdb -p</tt>
 ** If this fails with an error like <tt>Peer certificate cannot be authenticated with known CA certificates.</tt>, retry the command with the -i option, <tt>sudo corpusdb -pi</tt>  (This problem usually indicates that the certificates on your server are out of date, and you should probably look in to getting them updated.)
 ** If this fails with an error like <tt>MAJOR: Failed to uncompress file:  gzip: /var/tmp/corpusdb-downloaded.json.gz: not in gzip format</tt> you can examine the file <tt>/var/tmp/corpusdb-downloaded.json.gz</tt> which is probably NOT a zip file, and see the error message.  The most likely explanation is that you have failed to log in to the Network Rail server, either your username and password in <tt>/etc/openrail.conf</tt> are wrong or your account is not in the active state.
@@ -36,10 +36,9 @@ The following procedure applies to release Z218.
 * Add root cron jobs as follows 
  08 02 *  *  *        /usr/sbin/cifdb 
  50 00 12 *  *        /usr/sbin/corpusdb  
- 22 00 *    *    *    /usr/sbin/dump-rail /etc/openrail.conf >/tmp/dump-rail.log 2>&1
 (If you needed the -i option before, append it to cifdb and corpusdb commands here.)
 
-This completes part one of the installation.  You now have a timetable database which is updated daily, with a daily dump stored in /var/backup for backup purposes.  On my server disc space is at a premium, so I only keep four daily backups - You may wish to edit dump-rail to increase this.
+This completes part one of the installation.  You now have a timetable database which is updated daily.
 
 ===Add streamed VSTP, TRUST and Train Describer Feeds===
 
@@ -49,18 +48,15 @@ Part one of the installation must be complete before this is started.
 * <tt>sudo cp _etc_init.d_trustdb /etc/init.d/trustdb</tt>
 * <tt>sudo cp _etc_init.d_stompy /etc/init.d/stompy</tt>
 * <tt>sudo cp _etc_init.d_tddb /etc/init.d/tddb</tt>
-* <tt>sudo cp _etc_init.d_limed /etc/init.d/limed</tt>
 * <tt>sudo update-rc.d stompy defaults</tt>
 * <tt>sudo update-rc.d trustdb defaults</tt>
 * <tt>sudo update-rc.d vstpdb defaults</tt>
 * <tt>sudo update-rc.d tddb defaults</tt>
-* <tt>sudo update-rc.d limed defaults</tt>
 * <tt>sudo cp _etc_logrotate.d_garner /etc/logrotate.d/garner</tt>
 * <tt>./release stompy</tt>
 * <tt>./release trustdb</tt>
 * <tt>./release vstpdb</tt>
 * <tt>./release tddb</tt>
-* <tt>./release limed</tt>
 
 Stompy will now be collecting the streamed data, and making it available for vstpdb, trustdb and tddb to insert into the database.
 
