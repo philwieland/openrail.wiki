@@ -87,4 +87,6 @@ To give a guide to what you can expect, my live system contains just over a year
 ===Firewall===
 The Open Rail system uses TCP connections between some elements.  These are susceptible to unwanted connections from outside, which may interfere with operation.  It is recommended that production systems are protected by a firewall.  In particular, TCP packets to ports 55840 to 55843 from other than localhost should be prevented.
 
-After more than six years of service without problems, my live system was suddenly disrupted by repeated connections to one of these ports!
+This advice no longer applies, as later versions of stompy only accept connections from localhost.  There is a config file option to turn off this behaviour in case you want to split operation across more than one machine.  (I've never tried that.)  In that case, firewalling will be necessary.
+
+
